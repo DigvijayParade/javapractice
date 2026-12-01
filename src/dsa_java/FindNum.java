@@ -15,6 +15,7 @@ public class FindNum {
 				if(nums[i] + num[j] == target) {
 					
 					System.out.println(nums[i] +"+"+num[j]);
+					
 				}
 			}
 		}
