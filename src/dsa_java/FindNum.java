@@ -16,6 +16,7 @@ public class FindNum {
 					
 					System.out.println(nums[i] +"+"+num[j]);
 					
+					
 				}
 			}
 		}
