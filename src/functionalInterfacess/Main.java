@@ -7,29 +7,45 @@ import java.util.function.Supplier;
 
 public class Main {
 
-	Testing test = (a , b) ->  System.out.println(a + b) ;
 	
 	public static void main(String[] args) {
 		
-		Main m = new Main();
 		
-		m.test.meth(10, 20);
+		Employee e1 = new Employee(101,"Nanu","DEvops",150000);
+		Employee e2 = new Employee(102,"Ganu","IT",50000.25);
+		Employee e3 = new Employee(103,"Sonu","Matrketing",10000.25);
+		Employee e4 = new Employee(104,"Monu","DEvops",25000.00);
 		
-		Predicate<Integer> test = a -> a % 2 == 0 ;
+		Predicate<Employee> worthy = e -> e.getSlary() > 60000.0 && e.getDepartment().equalsIgnoreCase("IT");
 		
-		System.out.println(test.test(20));
+		System.out.println(worthy.test(e4));
+		System.out.println(worthy.test(e3));
+		System.out.println(worthy.test(e2));
+		System.out.println(worthy.test(e1));
 		
-		Function<Integer,Integer>  hmm = i -> i /2 ;
+		System.out.println("////////////////////////////////////////");
+		Function<Employee,String> getingName = e -> e.getName();
 		
-		System.out.println(hmm.apply(56));
+		System.out.println(getingName.apply(e4));
+		System.out.println(getingName.apply(e3));
+		System.out.println(getingName.apply(e2));
+		System.out.println(getingName.apply(e1));
 		
-		Consumer<String> cantina = l -> System.out.println(l.toUpperCase());
+		System.out.println("//////////////////////////////////////////");
 		
-		cantina.accept("java");
+		Consumer<Employee> raise = (e) -> {e.setSlary(e.getSlary()*10);} ;
 		
-		Supplier<Double> s = () -> Math.random();
+		raise.accept(e4);
+		raise.accept(e3);
+		raise.accept(e2);
+		raise.accept(e1);
 		
-		System.out.println(s.get());
+		System.out.println(e1.getSlary());
+		System.out.println(e2.getSlary());
+		System.out.println(e3.getSlary());
+		System.out.println(e4.getSlary());
+		
+		Supplier send = () -> new Employee();
 		
 	}
 }
