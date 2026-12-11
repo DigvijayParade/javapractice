@@ -1,7 +1,10 @@
 package stream_api;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Main {
 
@@ -16,6 +19,25 @@ public class Main {
 			    new Productss(6, "Laptop Stand", "Accessories", 900.0, true)
 			);
 		
+		List<Productss> pdList = products.stream()
+								.filter(p -> p.isInStock())
+								.sorted(Comparator.comparing(Productss::getPrice))
+								.toList();
 		
+		System.out.println(pdList);
+		
+		
+		List<String> some = products.stream()
+							.filter(p -> p.getCategory().equalsIgnoreCase("Electronics"))
+							.map(p -> p.getName())
+							.toList();
+		
+		System.out.println(some);
+		
+		
+		Map<String, List<Productss>> grouped = products.stream()
+												.collect(Collectors.groupingBy(Productss::getCategory));
+		
+		System.out.println(grouped);
 	}
 }
