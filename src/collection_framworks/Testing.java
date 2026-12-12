@@ -19,6 +19,8 @@ public class Testing {
 		
 		System.out.println(jsList);
 		
+		jsList.remove(3);
 		
+		System.out.println(jsList);
 	}
 }
