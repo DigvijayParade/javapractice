@@ -1,22 +1,44 @@
 package stream_api;
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class DataFilter {
 	
 	public static void main(String[] args) {
 		
-		ArrayList<BookData> bookInfo = new ArrayList<>();
+	
+		List<CustomerOrder> orders = Arrays.asList(
+			    new CustomerOrder(101, "Nanu", "DELIVERED", 4500.0),
+			    new CustomerOrder(102, "Ganu", "PENDING", 1200.0),
+			    new CustomerOrder(103, "Sonu", "DELIVERED", 8200.0),
+			    new CustomerOrder(104, "Monu", "CANCELLED", 3000.0),
+			    new CustomerOrder(105, "Raju", "DELIVERED", 1500.0),
+			    new CustomerOrder(106, "Pappu", "PENDING", 6400.0)
+			);
 		
-		bookInfo.add(new BookData("Clean Code", "Robert C. Martin", 450.00, 464));
-		bookInfo.add(new BookData("The Pragmatic Programmer", "Andrew Hunt", 550.00, 352));
-		bookInfo.add(null);
-		bookInfo.add(new BookData("Head First Java", "Kathy Sierra", 400.00, 720));
-		bookInfo.add(new BookData("Java: The Complete Reference", "Herbert Schildt", 650.00, 1248));
-		bookInfo.add(null);
-		bookInfo.add(new BookData("Effective Java", "Joshua Bloch", 480.00, 416));
 		
-		bookInfo.stream().filter(e ->  e != null && e.getPrice() >= 400.00).forEach(e -> System.out.println(e.getTitle()));
+		double total = orders.stream()
+						.filter(o -> o.getStatus().equalsIgnoreCase("DELIVERED"))
+						.mapToDouble(CustomerOrder::getAmount)
+						.sum();
+		
+		System.out.println(total);
+		
+		CustomerOrder o1 = orders.stream()
+							.filter(o -> o.getStatus().equalsIgnoreCase("PENDING"))
+							.findAny()
+							.orElse(null);
+		
+		System.out.println(o1);
+		
+		Map<String,Long> some = orders.stream()
+								.collect(Collectors.groupingBy(CustomerOrder::getStatus,Collectors.counting()));
+		
+		System.out.println(some);
+				
 	}
 
 }
