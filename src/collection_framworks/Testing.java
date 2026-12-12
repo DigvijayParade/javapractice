@@ -15,6 +15,10 @@ public class Testing {
 		jsList.add("Sonu");
 		jsList.add("Banu");
 		
+		jsList.add(2, "Tannu");
+		
 		System.out.println(jsList);
+		
+		
 	}
 }
