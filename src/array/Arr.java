@@ -13,6 +13,7 @@ public class Arr{
 		
 		
 		
+		
 		this. name = name;
 		this. id = id ;
 		this. price  = price;
