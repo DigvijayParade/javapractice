@@ -9,6 +9,7 @@ public class Arr{
 	double price ;
 	public Arr(String name ,
 	int id ,
+
 	double price ) {
 		
 		
