@@ -38,5 +38,9 @@ public class Device {
 		System.out.println(d2.brand);
 		System.out.println(d2.warrantyYears);
 		System.out.println("//////////////////////");
+		Device d3 = new Device(d2);
+		System.out.println(d3.brand);
+		System.out.println(d3.warrantyYears);
+		System.out.println("//////////////////////");
 	}
 }
