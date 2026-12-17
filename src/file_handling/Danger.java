@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 
-s
+
 public class Danger {
 
 	public static void main(String[] args) {
