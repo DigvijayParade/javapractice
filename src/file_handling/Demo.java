@@ -1,6 +1,8 @@
 package file_handling;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
@@ -52,6 +54,36 @@ public class Demo {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		
+		try {
+			FileReader fr = new FileReader(f1);
+			int ch ;
+			
+				while((ch = fr.read() ) != -1) {
+					
+					System.out.print((char) ch);
+				}
+				fr.close();
+				System.out.println();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		 
+		
+		try {
+			FileReader fr2 = new FileReader(f2);
+			int ch ;
+			
+				while((ch = fr2.read()) != -1) {
+					
+					System.out.print((char)ch);
+				}
+				fr2.close();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 		
 		
 		
