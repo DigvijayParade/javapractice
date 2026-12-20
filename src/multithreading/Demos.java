@@ -10,6 +10,7 @@ public class Demos extends Thread {
 
         // 2. RUNNABLE — started and ready/running
         d1.start();
+        
         System.out.println("2. " + d1.getState());
 ////
 //        // 3. TIMED_WAITING — main pauses briefly so d1 hits sleep(2000)
