@@ -14,6 +14,8 @@ public class Demo {
 		
 		System.out.println(fr);
 		
+		System.out.println(fr.contains("Neha"));
+		
 		
 	}
 }
