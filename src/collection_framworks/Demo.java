@@ -30,6 +30,7 @@ public class Demo {
 				
 			}
 			
+			
 			if(count > 2) {
 				
 				fr.remove(s);
