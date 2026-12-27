@@ -10,6 +10,8 @@ public class TreeSetPractice {
 		TreeSet<Integer> nums = new TreeSet<>();
 		
 		nums.addAll(Set.of(50, 10, 40, 20, 30, 20));
+		
+		
 		System.out.println(nums);
 	}
 	
