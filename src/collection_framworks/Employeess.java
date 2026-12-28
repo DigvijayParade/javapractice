@@ -10,6 +10,7 @@ public class Employeess {
 	double salary ;
 	int age ;
 	String gender ;
+	
 	String depname ;
 	String city ;
 	
