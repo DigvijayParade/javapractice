@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+   <bean id="address" class="spring_practicew.Address" scope="prototype">
+   		<constructor-arg>
+   			<value>Pune</value>
+   		</constructor-arg>
+   		<constructor-arg>
+   			<value>Maharashtra</value>
+   		</constructor-arg>
+   </bean>
+   
+   <bean id = "customer" class="spring_practicew.Customer">
+   		<constructor-arg>
+   			<value>Nanu</value>
+   		</constructor-arg>
+   		<constructor-arg ref = "address"/>
+   </bean>
+   
+   <bean id = "order" class="spring_practicew.Order">
+   		<constructor-arg value = "1"/>
+   		<constructor-arg ref = "customer"/>
+   		
+   </bean>
+  
+</beans>
