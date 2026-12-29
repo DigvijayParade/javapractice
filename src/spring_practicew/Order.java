@@ -12,6 +12,18 @@ public class Order {
 		this.orderId = orderId;
 		this.cus = cus;
 	}
+	public int getOrderId() {
+		return orderId;
+	}
+	public void setOrderId(int orderId) {
+		this.orderId = orderId;
+	}
+	public Customer getCus() {
+		return cus;
+	}
+	public void setCus(Customer cus) {
+		this.cus = cus;
+	}
 	@Override
 	public String toString() {
 		return "Order [orderId=" + orderId + ", cus=" + cus + "]";

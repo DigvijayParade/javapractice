@@ -4,25 +4,22 @@
     xsi:schemaLocation="
         http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-   <bean id="address" class="spring_practicew.Address" scope="prototype">
-   		<constructor-arg>
-   			<value>Pune</value>
-   		</constructor-arg>
-   		<constructor-arg>
-   			<value>Maharashtra</value>
-   		</constructor-arg>
+   <bean id="homeAddress" class="spring_practicew.Address">
+    <constructor-arg value="Pune"/>
+    <constructor-arg value="Maharashtra"/>
+</bean>
+
+<bean id="officeAdress" class="spring_practicew.Address">
+    <constructor-arg value="Mumbai"/>
+    <constructor-arg value="Maharashtra"/>
+</bean>
+   
+   <bean id = "customer" class="spring_practicew.Customer" autowire="byName">
+   		
    </bean>
    
-   <bean id = "customer" class="spring_practicew.Customer">
-   		<constructor-arg>
-   			<value>Nanu</value>
-   		</constructor-arg>
-   		<constructor-arg ref = "address"/>
-   </bean>
-   
-   <bean id = "order" class="spring_practicew.Order">
-   		<constructor-arg value = "1"/>
-   		<constructor-arg ref = "customer"/>
+   <bean id = "order" class="spring_practicew.Order" autowire="byType">
+   		
    		
    </bean>
   
