@@ -6,21 +6,21 @@ public class EmpOperations {
 		
 		EmpOp e1 = (Employee emp) -> {
 			
-			System.out.println(emp.getEmpName());
-			System.out.println(emp.getEmpId());
+			System.out.println(emp.getName());
+			System.out.println(emp.getId());
 			
 			return "Employee Details Added ...";
 		};
 		
 		EmpOp delete = (Employee emp) -> {
 			
-			emp.setEmpName(null);
-			emp.setEmpId(0);
+			emp.setName(null);
+			emp.setId(0);
 			
 			return "Deleted Employee Data ........";
 		};
 
-		Employee obj = new Employee("Sonu",78);
+		Employee obj = new Employee(0, "Sonu",null, 78);
 		System.out.println(e1.apply(obj));
 		System.out.println(delete.apply(obj));
 	}
