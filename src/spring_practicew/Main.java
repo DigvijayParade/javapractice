@@ -16,6 +16,9 @@ public class Main{
 		System.out.println(ad);
 		System.out.println(ad1);
 		
+		
+		
+		
 		System.out.println(ad == ad1);
 		
 		Customer cuck = container.getBean("customer",Customer.class);
